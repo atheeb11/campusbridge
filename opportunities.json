@@ -1,0 +1,50 @@
+[
+  {
+    "id": "erasmus-mundus-joint-masters",
+    "title": "Erasmus Mundus Joint Masters",
+    "provider": "European Commission",
+    "type": "Scholarship",
+    "region": "Europe",
+    "level": "Master's",
+    "summary": "Explore international joint master's programmes delivered by university partnerships. Programme requirements, funding, and application dates vary by course.",
+    "source": "European Commission",
+    "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters",
+    "keywords": ["master", "europe", "scholarship", "funded", "international", "joint"]
+  },
+  {
+    "id": "daad-scholarship-database",
+    "title": "DAAD Scholarship Database",
+    "provider": "German Academic Exchange Service",
+    "type": "Scholarship",
+    "region": "Germany",
+    "level": "Multiple levels",
+    "summary": "Search DAAD funding opportunities for study and research in Germany. Eligibility and deadlines depend on each programme.",
+    "source": "DAAD",
+    "sourceUrl": "https://www.daad.de/en/studying-in-germany/scholarships/",
+    "keywords": ["germany", "daad", "scholarship", "research", "study", "funded"]
+  },
+  {
+    "id": "chevening-scholarships",
+    "title": "Chevening Scholarships",
+    "provider": "UK Foreign, Commonwealth & Development Office",
+    "type": "Scholarship",
+    "region": "United Kingdom",
+    "level": "Master's",
+    "summary": "Explore the official Chevening scholarship programme. Country eligibility, requirements, and application windows are published on the programme site.",
+    "source": "Chevening",
+    "sourceUrl": "https://www.chevening.org/scholarships/",
+    "keywords": ["uk", "united kingdom", "scholarship", "master", "leadership", "funded"]
+  },
+  {
+    "id": "google-summer-of-code",
+    "title": "Google Summer of Code",
+    "provider": "Google",
+    "type": "Open-source programme",
+    "region": "Global",
+    "level": "Students and beginners",
+    "summary": "A global programme introducing new contributors to open-source software development with mentoring. Check the official site for current programme dates and eligibility.",
+    "source": "Google",
+    "sourceUrl": "https://summerofcode.withgoogle.com/",
+    "keywords": ["global", "software", "open source", "coding", "mentorship", "program"]
+  }
+]

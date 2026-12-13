@@ -18,6 +18,18 @@ const people = [
   { name: "Leila Haddad", detail: "Architecture · Lebanon", flag: "🇱🇧", image: "photo-1534528741775-53994a69daeb" },
 ];
 
+const defaultProfile = {
+  name: "Maya Chen",
+  role: "Student",
+  institution: "University of Toronto",
+};
+const storedProfile = localStorage.getItem("uniconnect-profile");
+let userProfile = storedProfile ? JSON.parse(storedProfile) : defaultProfile;
+let opportunities = [];
+let savedOpportunities = JSON.parse(localStorage.getItem("uniconnect-saved-opportunities") || "[]");
+let applicationStatuses = JSON.parse(localStorage.getItem("uniconnect-application-statuses") || "{}");
+const followedStudents = new Set(["Aiko Tanaka", "Daniel Okafor"]);
+
 const posts = [
   {
     id: 1, name: "Aiko Tanaka", detail: "Computer Science · 2nd year · 18 min ago", category: "Campus life",
@@ -37,18 +49,14 @@ const posts = [
   },
 ];
 
-const events = [
-  { day: "14", month: "OCT", title: "Global Student Mixer", meta: "Hart House · 6:00 PM" },
-  { day: "16", month: "OCT", title: "Coffee & Conversation", meta: "Robarts Library · 4:30 PM" },
-  { day: "19", month: "OCT", title: "Internship Prep Workshop", meta: "Career Centre · 2:00 PM" },
-];
-
 let activeFilter = "All";
 let searchQuery = "";
 let toastTimer;
 const feed = document.querySelector("#feed-posts");
 const toast = document.querySelector("#toast");
 const dialog = document.querySelector("#post-dialog");
+const accountDialog = document.querySelector("#account-dialog");
+const opportunityDialog = document.querySelector("#opportunity-dialog");
 
 function showToast(message) {
   toast.textContent = message;
@@ -66,7 +74,7 @@ function renderStories() {
   ];
   list.innerHTML = stories.map((story) => `
     <button class="story ${story.own ? "add-story" : ""}" type="button" data-story="${story.name}">
-      <span class="story-ring">${story.own ? "+" : `<img src="${avatar(story.image, 96)}" alt="" />`}</span>
+      <span class="story-ring">${story.own ? "+" : `<img src="${avatar(story.image)}" alt="" />`}</span>
       <span class="story-name">${story.name}</span>
     </button>
   `).join("");
@@ -88,16 +96,17 @@ function icon(name) {
 
 function renderPosts() {
   const visible = posts.filter((post) => {
-    const categoryMatches = activeFilter === "All" || post.category === activeFilter;
+    const categoryMatches = ["All", "Global", "Following"].includes(activeFilter) || post.category === activeFilter;
+    const followingMatches = activeFilter !== "Following" || followedStudents.has(post.name);
     const searchable = `${post.name} ${post.detail} ${post.text} ${post.category}`.toLowerCase();
-    return categoryMatches && searchable.includes(searchQuery.toLowerCase());
+    return categoryMatches && followingMatches && searchable.includes(searchQuery.toLowerCase());
   });
 
   feed.innerHTML = visible.length ? visible.map((post) => `
     <article class="post-card panel" data-post-id="${post.id}">
       <div class="post-topline">
         <img class="post-avatar" src="${avatar(post.avatar)}" alt="" />
-        <div class="post-author"><strong>${post.name} <span class="verified">✓</span></strong><p>${post.detail}</p></div>
+        <div class="post-author"><strong>${post.name}</strong><p>${post.detail}</p></div>
         <span class="post-tag">${post.category}</span>
         <button class="post-menu" type="button" aria-label="More options" data-post-menu="${post.id}">···</button>
       </div>
@@ -129,7 +138,7 @@ function renderPosts() {
     }
   }));
   feed.querySelectorAll("[data-translate]").forEach((button) => button.addEventListener("click", () => translatePost(Number(button.dataset.translate), button)));
-  feed.querySelectorAll("[data-post-menu]").forEach((button) => button.addEventListener("click", () => showToast("Thanks for helping keep CampusBridge welcoming.")));
+  feed.querySelectorAll("[data-post-menu]").forEach((button) => button.addEventListener("click", () => showToast("Thanks for helping keep UniConnect welcoming.")));
 }
 
 function escapeHtml(value) {
@@ -145,7 +154,7 @@ async function askGemini(mode, text, language = "English") {
     body: JSON.stringify({ mode, text, language }),
   });
   if (!response.headers.get("content-type")?.includes("application/json")) {
-    throw new Error("Bridge AI needs the Gemini-enabled app server; it is not available on this static demo.");
+    throw new Error("Gemini matching needs the secure app server; it is not available on this static demo.");
   }
   const result = await response.json();
   if (!response.ok) throw new Error(result.error || "Gemini request failed.");
@@ -177,23 +186,94 @@ function renderPeople() {
     <div class="person-row">
       <img src="${avatar(person.image)}" alt="" />
       <div class="person-info"><strong>${person.name}</strong><span>${person.detail}</span></div>
-      <button class="connect-button" type="button" data-connect="${index}">Connect</button>
+      <button class="connect-button ${followedStudents.has(person.name) ? "connected" : ""}" type="button" data-follow="${index}">${followedStudents.has(person.name) ? "Following" : "Follow"}</button>
     </div>
   `).join("");
-  list.querySelectorAll("[data-connect]").forEach((button) => button.addEventListener("click", () => {
-    const isConnected = button.classList.toggle("connected");
-    button.textContent = isConnected ? "Sent ✓" : "Connect";
-    showToast(isConnected ? "Connection request sent" : "Connection request cancelled");
+  list.querySelectorAll("[data-follow]").forEach((button) => button.addEventListener("click", () => {
+    const person = people[Number(button.dataset.follow)];
+    const isFollowing = followedStudents.has(person.name);
+    if (isFollowing) followedStudents.delete(person.name);
+    else followedStudents.add(person.name);
+    renderPeople();
+    renderPosts();
+    showToast(isFollowing ? `You unfollowed ${person.name}` : `You are now following ${person.name}`);
   }));
 }
 
 function renderEvents() {
-  document.querySelector("#event-list").innerHTML = events.map((event) => `
+  const featured = opportunities.slice(0, 3);
+  document.querySelector("#event-list").innerHTML = featured.map((opportunity) => `
     <div class="event-item">
-      <div class="event-date"><strong>${event.day}</strong><span>${event.month}</span></div>
-      <div class="event-info"><strong>${event.title}</strong><p>${event.meta}</p></div>
+      <div class="event-date"><strong>↗</strong><span>${escapeHtml(opportunity.type.split(" ")[0])}</span></div>
+      <div class="event-info"><strong>${escapeHtml(opportunity.title)}</strong><p>${escapeHtml(opportunity.region)} · ${escapeHtml(opportunity.level)}</p></div>
     </div>
   `).join("");
+}
+
+function renderProfile() {
+  document.querySelector("#profile-name").textContent = userProfile.name;
+  document.querySelector("#profile-subtitle").textContent = `${userProfile.role} · ${userProfile.institution}`;
+  document.querySelector("#dialog-author-name").textContent = userProfile.name;
+  document.querySelector("#dialog-author-institution").textContent = userProfile.institution;
+}
+
+function populateOpportunityFilters() {
+  const types = [...new Set(opportunities.map((item) => item.type))];
+  const regions = [...new Set(opportunities.map((item) => item.region))];
+  document.querySelector("#opportunity-type").innerHTML += types.map((type) =>
+    `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`).join("");
+  document.querySelector("#opportunity-region").innerHTML += regions.map((region) =>
+    `<option value="${escapeHtml(region)}">${escapeHtml(region)}</option>`).join("");
+}
+
+function renderOpportunities() {
+  const type = document.querySelector("#opportunity-type").value;
+  const region = document.querySelector("#opportunity-region").value;
+  const query = document.querySelector("#opportunity-search").value.trim().toLowerCase();
+  const visible = opportunities.filter((item) => {
+    const matchesType = !type || item.type === type;
+    const matchesRegion = !region || item.region === region;
+    const searchable = `${item.title} ${item.provider} ${item.type} ${item.region} ${item.level} ${item.summary}`.toLowerCase();
+    return matchesType && matchesRegion && searchable.includes(query);
+  });
+  document.querySelector("#opportunity-count").textContent = `${visible.length} listings`;
+  document.querySelector("#opportunity-list").innerHTML = visible.length ? visible.map((item) => `
+    <article class="opportunity-card">
+      <div class="opportunity-card-top"><span class="post-tag">${escapeHtml(item.type)}</span><button class="save-opportunity ${savedOpportunities.includes(item.id) ? "saved" : ""}" type="button" data-save-opportunity="${escapeHtml(item.id)}">${savedOpportunities.includes(item.id) ? "Saved ✓" : "＋ Save"}</button></div>
+      <h3>${escapeHtml(item.title)}</h3>
+      <p class="opportunity-provider">${escapeHtml(item.provider)} · ${escapeHtml(item.region)} · ${escapeHtml(item.level)}</p>
+      <p class="opportunity-summary">${escapeHtml(item.summary)}</p>
+      ${savedOpportunities.includes(item.id) ? `<label class="application-status">Application status <select data-status-opportunity="${escapeHtml(item.id)}"><option ${applicationStatuses[item.id] === "Not started" ? "selected" : ""}>Not started</option><option ${applicationStatuses[item.id] === "Preparing" ? "selected" : ""}>Preparing</option><option ${applicationStatuses[item.id] === "Applied" ? "selected" : ""}>Applied</option></select></label>` : ""}
+      <div class="opportunity-actions"><button class="text-action" type="button" data-details-opportunity="${escapeHtml(item.id)}">View details <span>→</span></button><a class="source-link" href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+    </article>
+  `).join("") : `<div class="empty-state">No listings match those filters. Try another type or region.</div>`;
+
+  document.querySelectorAll("[data-save-opportunity]").forEach((button) => button.addEventListener("click", () => {
+    const id = button.dataset.saveOpportunity;
+    savedOpportunities = savedOpportunities.includes(id)
+      ? savedOpportunities.filter((savedId) => savedId !== id)
+      : [...savedOpportunities, id];
+    localStorage.setItem("uniconnect-saved-opportunities", JSON.stringify(savedOpportunities));
+    renderOpportunities();
+    showToast(savedOpportunities.includes(id) ? "Opportunity saved" : "Opportunity removed from saved");
+  }));
+  document.querySelectorAll("[data-status-opportunity]").forEach((select) => select.addEventListener("change", () => {
+    applicationStatuses[select.dataset.statusOpportunity] = select.value;
+    localStorage.setItem("uniconnect-application-statuses", JSON.stringify(applicationStatuses));
+    showToast("Application progress updated");
+  }));
+  document.querySelectorAll("[data-details-opportunity]").forEach((button) => button.addEventListener("click", () => {
+    const item = opportunities.find((opportunity) => opportunity.id === button.dataset.detailsOpportunity);
+    document.querySelector("#opportunity-details").innerHTML = `
+      <span class="post-tag">${escapeHtml(item.type)}</span>
+      <h2 class="opportunity-detail-title">${escapeHtml(item.title)}</h2>
+      <p class="opportunity-provider">${escapeHtml(item.provider)} · ${escapeHtml(item.region)} · ${escapeHtml(item.level)}</p>
+      <p class="opportunity-summary">${escapeHtml(item.summary)}</p>
+      <p class="verification-note">Confirm current eligibility, funding, required documents, and deadlines on the official source. This catalogue does not guarantee eligibility.</p>
+      <a class="primary-button source-button" href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open ${escapeHtml(item.source)} source ↗</a>
+    `;
+    opportunityDialog.showModal();
+  }));
 }
 
 document.querySelectorAll("[data-filter]").forEach((button) => button.addEventListener("click", () => {
@@ -205,6 +285,7 @@ document.querySelectorAll("[data-filter]").forEach((button) => button.addEventLi
 document.querySelector("#global-search").addEventListener("input", (event) => {
   searchQuery = event.target.value.trim();
   renderPosts();
+  renderOpportunities();
   const peopleList = document.querySelector("#people-list");
   peopleList.querySelectorAll(".person-row").forEach((row) => {
     row.hidden = !row.textContent.toLowerCase().includes(searchQuery.toLowerCase());
@@ -217,7 +298,7 @@ document.querySelector("#post-form").addEventListener("submit", (event) => {
   const text = document.querySelector("#post-text").value.trim();
   if (!text) return;
   posts.unshift({
-    id: Date.now(), name: "Maya Chen", detail: "Design student · University of Toronto · just now",
+    id: Date.now(), name: userProfile.name, detail: `${userProfile.role} · ${userProfile.institution} · just now`,
     category: document.querySelector("#post-category").value, text,
     likes: 0, comments: 0, avatar: "photo-1534528741775-53994a69daeb", liked: false, translation: "",
   });
@@ -239,10 +320,10 @@ document.querySelectorAll("[data-question]").forEach((button) => button.addEvent
 
 async function askAssistant(question) {
   const answer = document.querySelector("#ai-answer");
-  answer.textContent = "Bridge AI is thinking";
+  answer.textContent = "UniConnect AI is thinking";
   answer.className = "ai-answer visible loading loading-dots";
   try {
-    answer.textContent = await askGemini("advice", question);
+    answer.textContent = await askGemini("opportunities", question);
     answer.className = "ai-answer visible";
   } catch (error) {
     answer.textContent = error.message;
@@ -255,18 +336,38 @@ document.querySelectorAll("[data-view]").forEach((button) => button.addEventList
   const view = button.dataset.view;
   document.querySelectorAll(".nav-link, .mobile-nav button").forEach((item) => item.classList.toggle("active", item.dataset.view === view));
   if (view === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+  if (view === "opportunities") document.querySelector("#opportunities-view").scrollIntoView({ behavior: "smooth", block: "start" });
   if (view === "explore") {
     document.querySelector(".stories-panel").scrollIntoView({ behavior: "smooth", block: "start" });
     showToast("Discover students and communities on your campus");
   }
-  if (view === "events") {
-    showToast("Campus events are coming up in your community");
-    document.querySelector("#event-list")?.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
-  if (view === "messages") showToast("Your messages are ready — say hello to a new connection!");
+  if (view === "messages") showToast("Messaging and groups are planned for Phase 2.");
+  if (view === "courses") showToast("Courses and learning are planned for Phase 3.");
 }));
 
-document.querySelectorAll("[data-open-profile]").forEach((button) => button.addEventListener("click", () => showToast("Your student profile is looking good, Maya!")));
+function openAccountDialog() {
+  document.querySelector("#account-dialog-title").textContent = localStorage.getItem("uniconnect-profile")
+    ? "Edit your UniConnect demo profile"
+    : "Create your UniConnect demo profile";
+  document.querySelector("#account-name").value = userProfile.name;
+  document.querySelector("#account-role").value = userProfile.role;
+  document.querySelector("#account-institution").value = userProfile.institution;
+  accountDialog.showModal();
+}
+
+document.querySelectorAll("[data-open-profile]").forEach((button) => button.addEventListener("click", openAccountDialog));
+document.querySelector("#account-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  userProfile = {
+    name: document.querySelector("#account-name").value.trim(),
+    role: document.querySelector("#account-role").value,
+    institution: document.querySelector("#account-institution").value.trim(),
+  };
+  localStorage.setItem("uniconnect-profile", JSON.stringify(userProfile));
+  renderProfile();
+  accountDialog.close();
+  showToast("Demo profile saved in this browser");
+});
 document.querySelectorAll("[data-toast]").forEach((button) => button.addEventListener("click", () => showToast(button.dataset.toast)));
 document.querySelector("#sort-button").addEventListener("click", (event) => {
   const button = event.currentTarget;
@@ -277,7 +378,29 @@ document.querySelector("#sort-button").addEventListener("click", (event) => {
   renderPosts();
 });
 
+document.querySelectorAll("#opportunity-search, #opportunity-type, #opportunity-region").forEach((field) => {
+  field.addEventListener("input", renderOpportunities);
+  field.addEventListener("change", renderOpportunities);
+});
+
 renderStories();
 renderPosts();
 renderPeople();
-renderEvents();
+renderProfile();
+fetch("./opportunities.json")
+  .then((response) => {
+    if (!response.ok) throw new Error(`Could not load opportunities (${response.status}).`);
+    return response.json();
+  })
+  .then((data) => {
+    opportunities = data;
+    populateOpportunityFilters();
+    renderOpportunities();
+    renderEvents();
+  })
+  .catch((error) => {
+    console.error("Could not load opportunity listings:", error);
+    document.querySelector("#opportunity-list").innerHTML = `<div class="empty-state">Opportunity listings could not be loaded. Refresh the page to try again.</div>`;
+  });
+
+if (!storedProfile) accountDialog.showModal();

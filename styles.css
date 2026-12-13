@@ -257,3 +257,52 @@ kbd { border: 1px solid #e4e9e4; border-radius: 4px; background: white; font: 10
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.verification-state { display: inline-block; margin-top: 8px; padding: 4px 7px; color: #78827b; background: #f3f5f3; border-radius: 20px; font-size: 8px; }
+.profile-skills { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; padding: 0 10px 11px; }
+.profile-skills span { padding: 4px 6px; border-radius: 20px; color: #557163; background: #eef4ef; font-size: 8px; }
+.nav-count { max-width: 57px; text-align: center; }
+.nav-link[data-view="courses"] .nav-count { font-size: 8px; padding: 3px 5px; }
+.opportunities-view { margin-top: 18px; padding: 17px; scroll-margin-top: 88px; }
+.opportunity-heading { align-items: flex-start; }
+.opportunity-heading h2 { font: 800 20px var(--display); margin: 4px 0; letter-spacing: -.5px; }
+.opportunity-heading p { max-width: 420px; line-height: 1.5; }
+.opportunity-count { white-space: nowrap; color: #718078; font-size: 9px; margin-top: 5px; }
+.opportunity-filters { display: flex; gap: 8px; margin: 16px 0 12px; }
+.opportunity-search { min-width: 140px; flex: 1; display: flex; align-items: center; gap: 7px; padding: 0 10px; height: 36px; border: 1px solid var(--line); border-radius: 7px; color: #839087; }
+.opportunity-search span { font-size: 18px; }
+.opportunity-search input { min-width: 0; width: 100%; border: 0; outline: 0; font-size: 10px; }
+.opportunity-filters select, .application-status select { max-width: 145px; height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 7px; color: #68756c; background: #fff; font-size: 9px; }
+.opportunity-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.opportunity-card { min-width: 0; padding: 12px; border: 1px solid #e8ece8; border-radius: 9px; background: #fff; }
+.opportunity-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.save-opportunity { padding: 5px 7px; border: 1px solid #dfe9e1; border-radius: 5px; color: var(--green); background: white; font-size: 8px; font-weight: 700; cursor: pointer; }
+.save-opportunity.saved { color: #fff; border-color: var(--green); background: var(--green); }
+.opportunity-card h3 { margin: 11px 0 5px; font: 700 12px/1.4 var(--display); }
+.opportunity-provider { color: #78827b; font-size: 9px; line-height: 1.5; margin: 0 0 8px; }
+.opportunity-summary { color: #59665d; font-size: 10px; line-height: 1.55; margin: 0 0 10px; }
+.opportunity-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid #eff1ef; }
+.opportunity-actions .text-action { padding: 0; font-size: 9px; }
+.source-link { color: var(--green); font-size: 9px; font-weight: 700; white-space: nowrap; }
+.application-status { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 8px 0; color: #748077; font-size: 9px; }
+.application-status select { height: 28px; }
+.source-note { color: #89938b; font-size: 9px; line-height: 1.5; margin: 12px 0 0; }
+.opportunity-detail-title { margin: 14px 0 5px; font: 800 20px var(--display); }
+.opportunity-dialog .verification-note { margin: 14px 0; }
+.source-button { display: inline-block; text-decoration: none; }
+.account-dialog form { display: flex; flex-direction: column; }
+.field-label { margin: 13px 0 5px; color: #556259; font-size: 10px; font-weight: 700; }
+.form-field { width: 100%; min-height: 38px; border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; color: var(--ink); background: white; font-size: 11px; }
+.verification-note { color: #77827a; background: #f5f7f5; border-radius: 7px; padding: 10px; font-size: 9px; line-height: 1.55; }
+.verification-note strong { color: #5e6f62; }
+.account-submit { align-self: flex-end; margin-top: 8px; }
+
+@media (max-width: 700px) {
+  .opportunities-view { padding: 13px; margin-top: 12px; }
+  .opportunity-list { grid-template-columns: 1fr; }
+  .opportunity-filters { flex-wrap: wrap; }
+  .opportunity-search { flex-basis: 100%; }
+  .opportunity-filters select { flex: 1; max-width: none; }
+  .opportunity-heading h2 { font-size: 18px; }
+  .verification-state { margin-top: 6px; }
+}

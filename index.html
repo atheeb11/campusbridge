@@ -6,15 +6,15 @@
     <meta name="theme-color" content="#f5f7f5" />
     <meta
       name="description"
-      content="CampusBridge connects students across campuses, languages, and cultures."
+      content="UniConnect brings international students, universities, and lecturers together to learn, collaborate, and grow."
     />
-    <title>CampusBridge — your people, your place</title>
+    <title>UniConnect — Global Student Network</title>
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="CampusBridge home">
+      <a class="brand" href="#" aria-label="UniConnect home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 36 36" fill="none">
             <path d="M5 22.5C8.5 15 13 12 18 12s9.5 3 13 10.5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
@@ -22,12 +22,12 @@
             <circle cx="18" cy="8" r="3" fill="currentColor"/>
           </svg>
         </span>
-        <span>campus<span class="brand-strong">bridge</span></span>
+        <span>uni<span class="brand-strong">connect</span></span>
       </a>
 
       <label class="global-search">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <input id="global-search" type="search" placeholder="Search people, clubs, or conversations" />
+        <input id="global-search" type="search" placeholder="Search people, posts, or opportunities" />
         <kbd>⌘ K</kbd>
       </label>
 
@@ -48,15 +48,17 @@
           <div class="profile-cover"></div>
           <img class="profile-avatar" src="./assets/avatar-maya.svg" alt="Maya Chen" />
           <div class="profile-copy">
-            <h1>Maya Chen <span class="verified" title="Verified student">✓</span></h1>
-            <p>Design student · University of Toronto</p>
+            <h1 id="profile-name">Maya Chen</h1>
+            <p id="profile-subtitle">Student · University of Toronto</p>
             <div class="location"><span>🇸🇬</span> Singapore → Toronto</div>
+            <span class="verification-state">Demo profile · not verified</span>
           </div>
           <div class="profile-stats">
             <div><strong>248</strong><span>connections</span></div>
             <div><strong>18</strong><span>posts</span></div>
           </div>
-          <button class="text-action profile-link" type="button" data-open-profile>View my profile <span>↗</span></button>
+          <div class="profile-skills"><span>UX design</span><span>Figma</span><span>Research</span></div>
+          <button class="text-action profile-link" type="button" data-open-profile>Edit my profile <span>↗</span></button>
         </section>
 
         <nav class="side-nav panel" aria-label="Main navigation">
@@ -64,13 +66,13 @@
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10.5h-6v-7h-5v7h-6V10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
             <span>Home</span>
           </button>
-          <button class="nav-link" type="button" data-view="explore">
+          <button class="nav-link" type="button" data-view="opportunities">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3" stroke="currentColor" stroke-width="1.7"/><path d="m16.2 16.2 4.3 4.3m-7.9-12.4-1.8 4.6 4.6-1.8 1.8-4.6-4.6 1.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-            <span>Explore</span>
+            <span>Opportunities</span>
           </button>
-          <button class="nav-link" type="button" data-view="events">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 3v4m9-4v4M3.5 10h17m-12 4h3m-3 3h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            <span>Events</span><span class="nav-count">3</span>
+          <button class="nav-link" type="button" data-view="courses">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Zm3 2v5c3.5 3 8.5 3 12 0v-5m3-2v7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Courses</span><span class="nav-count">Phase 3</span>
           </button>
           <button class="nav-link" type="button" data-view="messages">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.5a8.3 8.3 0 0 1-8.5 8.2 9 9 0 0 1-4-.9L3 20l1.3-4.1a8 8 0 0 1-1.3-4.4 8.3 8.3 0 0 1 8.5-8.2 8.3 8.3 0 0 1 9 8.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -78,7 +80,7 @@
           </button>
           <button class="nav-link" type="button" data-open-profile>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c.7-3.6 3.2-5.5 7.5-5.5s6.8 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            <span>My profile</span>
+            <span>Account</span>
           </button>
         </nav>
 
@@ -86,19 +88,19 @@
           <div class="campus-heading"><span class="campus-icon">⌂</span><div><h2>Your campus</h2><p>University of Toronto</p></div></div>
           <div class="campus-line"><span>🎓</span><span>U of T community</span><strong>2.4k</strong></div>
           <div class="campus-line"><span>🌏</span><span>Global students</span><strong>486</strong></div>
-          <button class="text-action" type="button" data-view="explore">Explore your campus <span>→</span></button>
+          <button class="text-action" type="button" data-view="opportunities">Find opportunities <span>→</span></button>
         </section>
 
-        <div class="side-footer">About · Community guidelines · Privacy<br />© 2026 CampusBridge</div>
+        <div class="side-footer">About · Community guidelines · Privacy<br />© 2026 UniConnect</div>
       </aside>
 
       <section class="feed-column" aria-label="Campus feed">
         <section class="welcome-banner">
           <div class="welcome-content">
-            <div class="eyebrow"><span class="sparkle">✳</span> YOUR CAMPUS, CONNECTED</div>
-            <h2>Big world.<br /><span>Smaller circles.</span></h2>
-            <p>Find your people, wherever you’re starting from.</p>
-            <button type="button" class="welcome-cta" data-view="explore">Meet your community <span>→</span></button>
+            <div class="eyebrow"><span class="sparkle">✳</span> CONNECT GLOBALLY. LEARN TOGETHER.</div>
+            <h2>Grow beyond<br /><span>borders.</span></h2>
+            <p>Build your skills, find your people, and discover what’s next.</p>
+            <button type="button" class="welcome-cta" data-view="opportunities">Explore opportunities <span>→</span></button>
           </div>
           <div class="welcome-art" aria-hidden="true">
             <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
@@ -122,42 +124,58 @@
         </div>
 
         <section class="composer panel">
-          <img class="composer-avatar" src="/assets/avatar-maya.svg" alt="" />
+          <img class="composer-avatar" src="./assets/avatar-maya.svg" alt="" />
           <button type="button" class="composer-prompt open-composer">Share something with your community...</button>
           <button type="button" class="composer-add open-composer" aria-label="Create a post">＋</button>
         </section>
 
         <div class="feed-filters" role="group" aria-label="Filter feed">
           <button class="filter-chip selected" type="button" data-filter="All">For you</button>
+          <button class="filter-chip" type="button" data-filter="Following">Following</button>
+          <button class="filter-chip" type="button" data-filter="Global">Global</button>
           <button class="filter-chip" type="button" data-filter="Campus life">Campus life</button>
           <button class="filter-chip" type="button" data-filter="Opportunities">Opportunities</button>
           <button class="filter-chip" type="button" data-filter="Study">Study</button>
         </div>
         <div id="feed-posts" class="feed-posts"></div>
+
+        <section id="opportunities-view" class="opportunities-view panel">
+          <div class="section-heading opportunity-heading">
+            <div><span class="ai-label">GLOBAL OPPORTUNITIES HUB</span><h2>Find your next step</h2><p>Explore official scholarship and learning programme sources.</p></div>
+            <span class="opportunity-count" id="opportunity-count"></span>
+          </div>
+          <div class="opportunity-filters">
+            <label class="opportunity-search"><span>⌕</span><input id="opportunity-search" type="search" placeholder="Search opportunities" /></label>
+            <select id="opportunity-type" aria-label="Filter by opportunity type"><option value="">All types</option></select>
+            <select id="opportunity-region" aria-label="Filter by region"><option value="">All regions</option></select>
+          </div>
+          <div id="opportunity-list" class="opportunity-list"></div>
+          <p class="source-note">Demo catalogue. Eligibility, availability, and deadlines can change; confirm details on each official source before applying.</p>
+        </section>
       </section>
 
       <aside class="right-column">
         <section class="ai-card panel">
           <div class="ai-card-heading">
-            <span class="ai-symbol">✳</span><div><span class="ai-label">YOUR CAMPUS COMPANION</span><h2>Ask Bridge AI</h2></div>
+            <span class="ai-symbol">✳</span><div><span class="ai-label">GEMINI OPPORTUNITY MATCHER</span><h2>Find a match with AI</h2></div>
           </div>
-          <p>New place, new questions? Get a little help finding your feet.</p>
+          <p>Describe your study goals. Get suggestions grounded in the official sources in our demo catalogue.</p>
           <div class="ai-suggestions">
-            <button type="button" class="suggestion" data-question="How do I make friends at university as an international student?">How do I meet people here? <span>↗</span></button>
-            <button type="button" class="suggestion" data-question="What should I know before attending my first Canadian university club event?">What should I know about campus events? <span>↗</span></button>
+            <button type="button" class="suggestion" data-question="I’m an international student looking for a funded master's program in Europe.">Funded master’s in Europe <span>↗</span></button>
+            <button type="button" class="suggestion" data-question="I’m an undergraduate interested in a global software development program.">Software opportunities <span>↗</span></button>
           </div>
           <form id="ai-form" class="ai-input-wrap">
-            <input id="ai-input" type="text" maxlength="500" placeholder="Ask anything..." aria-label="Ask Bridge AI" />
+            <input id="ai-input" type="text" maxlength="500" placeholder="Describe your goals..." aria-label="Ask the opportunity matcher" />
             <button type="submit" aria-label="Send question">↑</button>
           </form>
           <div id="ai-answer" class="ai-answer" aria-live="polite"></div>
-          <div class="powered-by">✦ Powered by Google Gemini</div>
+          <div class="powered-by">✦ Gemini · verify every detail at the source</div>
         </section>
 
         <section class="right-section panel">
-          <div class="section-heading"><div><h2>Coming up</h2><p>Good things, close by</p></div><button class="subtle-link" type="button" data-view="events">All <span>→</span></button></div>
+          <div class="section-heading"><div><h2>Featured opportunities</h2><p>Official sources to explore</p></div><button class="subtle-link" type="button" data-view="opportunities">All <span>→</span></button></div>
           <div id="event-list" class="event-list"></div>
-          <button class="outline-button" type="button" data-view="events">Explore campus events</button>
+          <button class="outline-button" type="button" data-view="opportunities">Browse opportunities</button>
         </section>
 
         <section class="right-section people-section panel">
@@ -174,9 +192,9 @@
 
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <button class="active" type="button" data-view="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none"><path d="m3.5 10 8.5-7 8.5 7v10.5h-6v-7h-5v7h-6V10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
-      <button type="button" data-view="explore" aria-label="Explore"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="7.3" stroke="currentColor" stroke-width="1.8"/><path d="m16.2 16.2 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button type="button" data-view="opportunities" aria-label="Opportunities"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16l-1 13H5L4 7Zm4 0V5a4 4 0 0 1 8 0v2m-5 5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" id="mobile-create" class="mobile-create" aria-label="Create post">＋</button>
-      <button type="button" data-view="events" aria-label="Events"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3v4m9-4v4M3.5 10h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button type="button" data-view="messages" aria-label="Messages"><svg viewBox="0 0 24 24" fill="none"><path d="M20.5 11.5a8.3 8.3 0 0 1-8.5 8.2 9 9 0 0 1-4-.9L3 20l1.3-4.1a8 8 0 0 1-1.3-4.4 8.3 8.3 0 0 1 8.5-8.2 8.3 8.3 0 0 1 9 8.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
       <button type="button" data-open-profile aria-label="Profile"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c.7-3.6 3.2-5.5 7.5-5.5s6.8 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </nav>
 
@@ -184,10 +202,29 @@
       <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
       <div class="dialog-title"><span class="dialog-icon">✳</span><div><h2>Share with your community</h2><p>Your story might be someone else’s welcome.</p></div></div>
       <form id="post-form">
-        <label class="dialog-author"><img src="./assets/avatar-maya.svg" alt="" /><span><strong>Maya Chen</strong><small>University of Toronto</small></span></label>
+        <label class="dialog-author"><img src="./assets/avatar-maya.svg" alt="" /><span><strong id="dialog-author-name">Maya Chen</strong><small id="dialog-author-institution">University of Toronto</small></span></label>
         <textarea id="post-text" maxlength="500" required placeholder="What’s on your mind? Share a moment, a question, or an opportunity..."></textarea>
         <div class="dialog-bottom"><label for="post-category">Add a topic</label><select id="post-category"><option>Campus life</option><option>Opportunities</option><option>Study</option></select><button class="primary-button" type="submit">Share post <span>→</span></button></div>
       </form>
+    </dialog>
+
+    <dialog id="account-dialog" class="post-dialog account-dialog">
+      <div class="dialog-title"><span class="dialog-icon">✳</span><div><h2 id="account-dialog-title">Create your UniConnect demo profile</h2><p>No password or real account is created; this profile stays in this browser.</p></div></div>
+      <form id="account-form">
+        <label class="field-label" for="account-name">Display name</label>
+        <input class="form-field" id="account-name" maxlength="60" required value="Maya Chen" />
+        <label class="field-label" for="account-role">Account type</label>
+        <select class="form-field" id="account-role"><option>Student</option><option>University</option><option>Lecturer</option></select>
+        <label class="field-label" for="account-institution">University or institution</label>
+        <input class="form-field" id="account-institution" maxlength="100" required value="University of Toronto" />
+        <p class="verification-note">Verification status: <strong>Not verified</strong>. A demo profile badge does not confirm identity or institutional affiliation.</p>
+        <button class="primary-button account-submit" type="submit">Continue to demo <span>→</span></button>
+      </form>
+    </dialog>
+
+    <dialog id="opportunity-dialog" class="post-dialog opportunity-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+      <div id="opportunity-details"></div>
     </dialog>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>

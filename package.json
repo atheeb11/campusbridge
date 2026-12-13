@@ -1,8 +1,8 @@
 {
-  "name": "campusbridge",
+  "name": "uniconnect",
   "version": "1.0.0",
   "private": true,
-  "description": "A student community for campus life, career connections, and cross-cultural support.",
+  "description": "A global student network for academic identity, community, and opportunities.",
   "scripts": {
     "start": "node server.js"
   }

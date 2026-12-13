@@ -1,6 +1,6 @@
-# CampusBridge
+# UniConnect
 
-CampusBridge is a student community prototype that combines a visual campus feed with professional-style student connections. It is designed to help international students find friends, opportunities, events, and practical support across language and culture.
+UniConnect is a hackathon MVP for connecting international students, universities, and lecturers. It focuses on the roadmap's P0 journey: a role-based demo profile, a social/academic feed, student follows, and a sourced global-opportunities catalogue with Gemini matching.
 
 ## Run locally
 
@@ -14,29 +14,24 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Enable Gemini
 
-The UI can be explored without an API key. To enable Bridge AI answers and post translation, set a Gemini API key in the server environment and restart:
+The public GitHub Pages site is a static demo, so Gemini requests are not enabled there. To use the opportunity matcher or post translation locally, set a Gemini API key on the server:
 
 ```bash
 GEMINI_API_KEY=your_key_here npm start
 ```
 
-Optionally set `GEMINI_MODEL` to a Gemini model available to your API key. The key stays on the server and is never sent to the browser. The AI endpoint is a hackathon demo endpoint; add authentication, request limits, and production monitoring before public deployment.
+The key remains server-side. The opportunity assistant is instructed to use only the official-source catalogue and not invent eligibility, funding, or deadlines. Always confirm current information on the linked source.
 
 ## Public demo
 
-The static community demo is published with GitHub Pages at
-`https://atheeb11.github.io/campusbridge/`. Feed interactions run in the browser;
-Gemini answers and translations need the Node server and are not available on this
-static preview.
+The static demo is published at [https://atheeb11.github.io/campusbridge/](https://atheeb11.github.io/campusbridge/). Its profile, likes, follows, saved opportunities, and application statuses are stored only in the current browser. There is no real login, shared database, or cross-device persistence.
 
-For the first deployment, the repository owner must enable Pages once in
-**Settings → Pages → Build and deployment → Source → GitHub Actions**. The
-repository integration cannot create that Pages setting. After enabling it,
-rerun the **Deploy CampusBridge to GitHub Pages** workflow from the Actions tab.
+## MVP scope
 
-## Prototype features
-
-- Student feed with topic filters, search, likes, comments, and post creation
-- Suggested student connections and campus events
+- Student, University, and Lecturer demo profile types; profiles are explicitly marked unverified
+- Home feed with For You, Following, Global, post creation, likes, comments, and search
+- Global opportunity catalogue with type/region filters, official source links, saved items, and local application status
+- Gemini opportunity matching and post translation when the Node backend is configured
 - Responsive desktop and mobile layouts
-- Gemini-powered student advice and post translation, when configured
+
+Messaging and courses are later roadmap phases and are not implemented in this MVP.

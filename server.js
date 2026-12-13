@@ -1,6 +1,7 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
+const opportunities = require("./opportunities.json");
 
 const root = __dirname;
 const port = Number(process.env.PORT || 3000);
@@ -52,15 +53,19 @@ async function handleGemini(request, response) {
   const text = typeof body.text === "string" ? body.text.trim() : "";
   const mode = body.mode;
   const language = typeof body.language === "string" ? body.language.trim().slice(0, 60) : "";
-  if (!text || text.length > 4_000 || !["translate", "advice"].includes(mode)) {
+  if (!text || text.length > 4_000 || !["translate", "advice", "opportunities"].includes(mode)) {
     sendJson(response, 400, { error: "Provide text (up to 4,000 characters) and a supported mode." });
     return;
   }
 
-  const instruction =
-    mode === "translate"
-      ? `Translate the following student community post into ${language || "English"}. Preserve its meaning and friendly tone. Return only the translation.`
-      : "You are CampusBridge, a warm and practical guide for university and international students. Give a concise, supportive answer. If relevant, suggest one concrete next step.";
+  const instruction = mode === "translate"
+    ? `Translate the following student community post into ${language || "English"}. Preserve its meaning and friendly tone. Return only the translation.`
+    : mode === "opportunities"
+      ? "You are UniConnect's opportunity assistant. Recommend only entries from the supplied official-source catalogue. Do not invent deadlines, funding amounts, eligibility, or application requirements. Explain why an entry may fit, clearly say what must be verified, and include the exact official source URL. If the catalogue has no suitable match, say so and ask one useful follow-up question."
+      : "You are UniConnect, a warm and practical guide for international students. Give a concise, supportive answer. If relevant, suggest one concrete next step.";
+  const prompt = mode === "opportunities"
+    ? `${instruction}\n\nOfficial-source catalogue:\n${JSON.stringify(opportunities)}\n\nStudent request:\n${text}`
+    : `${instruction}\n\n${text}`;
 
   try {
     const geminiResponse = await fetch(
@@ -69,7 +74,7 @@ async function handleGemini(request, response) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: `${instruction}\n\n${text}` }] }],
+          contents: [{ parts: [{ text: prompt }] }],
           generationConfig: { maxOutputTokens: 500, temperature: 0.4 },
         }),
         signal: AbortSignal.timeout(20_000),
@@ -127,5 +132,5 @@ const server = http.createServer(async (request, response) => {
 });
 
 server.listen(port, () => {
-  console.log(`CampusBridge is running at http://localhost:${port}`);
+  console.log(`UniConnect is running at http://localhost:${port}`);
 });
