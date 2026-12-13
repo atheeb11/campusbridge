@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f5" />
+    <meta
+      name="description"
+      content="CampusBridge connects students across campuses, languages, and cultures."
+    />
+    <title>CampusBridge — your people, your place</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CampusBridge home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path d="M5 22.5C8.5 15 13 12 18 12s9.5 3 13 10.5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <path d="M8 27.5h20M12 22.5v5m12-5v5" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="18" cy="8" r="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>campus<span class="brand-strong">bridge</span></span>
+      </a>
+
+      <label class="global-search">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="global-search" type="search" placeholder="Search people, clubs, or conversations" />
+        <kbd>⌘ K</kbd>
+      </label>
+
+      <div class="top-actions">
+        <button class="icon-button notification-button" type="button" aria-label="Notifications" data-toast="You're all caught up!">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <i></i>
+        </button>
+        <button class="top-avatar" type="button" data-open-profile aria-label="Open your profile">
+          <img src="./assets/avatar-maya.svg" alt="" />
+        </button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="left-column">
+        <section class="profile-card panel">
+          <div class="profile-cover"></div>
+          <img class="profile-avatar" src="./assets/avatar-maya.svg" alt="Maya Chen" />
+          <div class="profile-copy">
+            <h1>Maya Chen <span class="verified" title="Verified student">✓</span></h1>
+            <p>Design student · University of Toronto</p>
+            <div class="location"><span>🇸🇬</span> Singapore → Toronto</div>
+          </div>
+          <div class="profile-stats">
+            <div><strong>248</strong><span>connections</span></div>
+            <div><strong>18</strong><span>posts</span></div>
+          </div>
+          <button class="text-action profile-link" type="button" data-open-profile>View my profile <span>↗</span></button>
+        </section>
+
+        <nav class="side-nav panel" aria-label="Main navigation">
+          <button class="nav-link active" type="button" data-view="home">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10.5h-6v-7h-5v7h-6V10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-link" type="button" data-view="explore">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3" stroke="currentColor" stroke-width="1.7"/><path d="m16.2 16.2 4.3 4.3m-7.9-12.4-1.8 4.6 4.6-1.8 1.8-4.6-4.6 1.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <span>Explore</span>
+          </button>
+          <button class="nav-link" type="button" data-view="events">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 3v4m9-4v4M3.5 10h17m-12 4h3m-3 3h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Events</span><span class="nav-count">3</span>
+          </button>
+          <button class="nav-link" type="button" data-view="messages">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.5a8.3 8.3 0 0 1-8.5 8.2 9 9 0 0 1-4-.9L3 20l1.3-4.1a8 8 0 0 1-1.3-4.4 8.3 8.3 0 0 1 8.5-8.2 8.3 8.3 0 0 1 9 8.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <span>Messages</span><span class="message-dot"></span>
+          </button>
+          <button class="nav-link" type="button" data-open-profile>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c.7-3.6 3.2-5.5 7.5-5.5s6.8 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>My profile</span>
+          </button>
+        </nav>
+
+        <section class="campus-card panel">
+          <div class="campus-heading"><span class="campus-icon">⌂</span><div><h2>Your campus</h2><p>University of Toronto</p></div></div>
+          <div class="campus-line"><span>🎓</span><span>U of T community</span><strong>2.4k</strong></div>
+          <div class="campus-line"><span>🌏</span><span>Global students</span><strong>486</strong></div>
+          <button class="text-action" type="button" data-view="explore">Explore your campus <span>→</span></button>
+        </section>
+
+        <div class="side-footer">About · Community guidelines · Privacy<br />© 2026 CampusBridge</div>
+      </aside>
+
+      <section class="feed-column" aria-label="Campus feed">
+        <section class="welcome-banner">
+          <div class="welcome-content">
+            <div class="eyebrow"><span class="sparkle">✳</span> YOUR CAMPUS, CONNECTED</div>
+            <h2>Big world.<br /><span>Smaller circles.</span></h2>
+            <p>Find your people, wherever you’re starting from.</p>
+            <button type="button" class="welcome-cta" data-view="explore">Meet your community <span>→</span></button>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+            <div class="orbit-center">✳</div>
+            <div class="orbit-person person-one"><img src="./assets/avatar-daniel.svg" alt="" /></div>
+            <div class="orbit-person person-two"><img src="./assets/avatar-aiko.svg" alt="" /></div>
+            <div class="orbit-person person-three"><img src="./assets/avatar-arjun.svg" alt="" /></div>
+            <div class="orbit-person person-four"><img src="./assets/avatar-sofia.svg" alt="" /></div>
+            <span class="floating-flag flag-one">🇨🇦</span><span class="floating-flag flag-two">🇯🇵</span>
+          </div>
+        </section>
+
+        <section class="stories-panel panel" aria-label="Student stories">
+          <div class="section-heading stories-heading"><div><h2>People in your orbit</h2><p>Say hi to someone new today</p></div><button class="subtle-link" type="button" data-view="explore">See all <span>→</span></button></div>
+          <div class="stories-list" id="stories-list"></div>
+        </section>
+
+        <div class="feed-header">
+          <div><h2>Your community</h2><p>What’s happening around you</p></div>
+          <button class="sort-button" type="button" id="sort-button">⌄ <span>For you</span></button>
+        </div>
+
+        <section class="composer panel">
+          <img class="composer-avatar" src="/assets/avatar-maya.svg" alt="" />
+          <button type="button" class="composer-prompt open-composer">Share something with your community...</button>
+          <button type="button" class="composer-add open-composer" aria-label="Create a post">＋</button>
+        </section>
+
+        <div class="feed-filters" role="group" aria-label="Filter feed">
+          <button class="filter-chip selected" type="button" data-filter="All">For you</button>
+          <button class="filter-chip" type="button" data-filter="Campus life">Campus life</button>
+          <button class="filter-chip" type="button" data-filter="Opportunities">Opportunities</button>
+          <button class="filter-chip" type="button" data-filter="Study">Study</button>
+        </div>
+        <div id="feed-posts" class="feed-posts"></div>
+      </section>
+
+      <aside class="right-column">
+        <section class="ai-card panel">
+          <div class="ai-card-heading">
+            <span class="ai-symbol">✳</span><div><span class="ai-label">YOUR CAMPUS COMPANION</span><h2>Ask Bridge AI</h2></div>
+          </div>
+          <p>New place, new questions? Get a little help finding your feet.</p>
+          <div class="ai-suggestions">
+            <button type="button" class="suggestion" data-question="How do I make friends at university as an international student?">How do I meet people here? <span>↗</span></button>
+            <button type="button" class="suggestion" data-question="What should I know before attending my first Canadian university club event?">What should I know about campus events? <span>↗</span></button>
+          </div>
+          <form id="ai-form" class="ai-input-wrap">
+            <input id="ai-input" type="text" maxlength="500" placeholder="Ask anything..." aria-label="Ask Bridge AI" />
+            <button type="submit" aria-label="Send question">↑</button>
+          </form>
+          <div id="ai-answer" class="ai-answer" aria-live="polite"></div>
+          <div class="powered-by">✦ Powered by Google Gemini</div>
+        </section>
+
+        <section class="right-section panel">
+          <div class="section-heading"><div><h2>Coming up</h2><p>Good things, close by</p></div><button class="subtle-link" type="button" data-view="events">All <span>→</span></button></div>
+          <div id="event-list" class="event-list"></div>
+          <button class="outline-button" type="button" data-view="events">Explore campus events</button>
+        </section>
+
+        <section class="right-section people-section panel">
+          <div class="section-heading"><div><h2>People you may know</h2><p>Start with a hello</p></div><button class="subtle-link" type="button" data-view="explore">See all <span>→</span></button></div>
+          <div id="people-list" class="people-list"></div>
+        </section>
+
+        <section class="language-card">
+          <div class="language-icon">文</div>
+          <div><strong>Different languages?</strong><p>Tap <span>Translate</span> on any post to make it yours.</p></div>
+        </section>
+      </aside>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="active" type="button" data-view="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none"><path d="m3.5 10 8.5-7 8.5 7v10.5h-6v-7h-5v7h-6V10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+      <button type="button" data-view="explore" aria-label="Explore"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="7.3" stroke="currentColor" stroke-width="1.8"/><path d="m16.2 16.2 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button type="button" id="mobile-create" class="mobile-create" aria-label="Create post">＋</button>
+      <button type="button" data-view="events" aria-label="Events"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3v4m9-4v4M3.5 10h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button type="button" data-open-profile aria-label="Profile"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c.7-3.6 3.2-5.5 7.5-5.5s6.8 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </nav>
+
+    <dialog id="post-dialog" class="post-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+      <div class="dialog-title"><span class="dialog-icon">✳</span><div><h2>Share with your community</h2><p>Your story might be someone else’s welcome.</p></div></div>
+      <form id="post-form">
+        <label class="dialog-author"><img src="./assets/avatar-maya.svg" alt="" /><span><strong>Maya Chen</strong><small>University of Toronto</small></span></label>
+        <textarea id="post-text" maxlength="500" required placeholder="What’s on your mind? Share a moment, a question, or an opportunity..."></textarea>
+        <div class="dialog-bottom"><label for="post-category">Add a topic</label><select id="post-category"><option>Campus life</option><option>Opportunities</option><option>Study</option></select><button class="primary-button" type="submit">Share post <span>→</span></button></div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

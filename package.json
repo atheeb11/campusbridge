@@ -1,0 +1,9 @@
+{
+  "name": "campusbridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A student community for campus life, career connections, and cross-cultural support.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
