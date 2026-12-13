@@ -29,6 +29,11 @@ The static community demo is published with GitHub Pages at
 Gemini answers and translations need the Node server and are not available on this
 static preview.
 
+For the first deployment, the repository owner must enable Pages once in
+**Settings → Pages → Build and deployment → Source → GitHub Actions**. The
+repository integration cannot create that Pages setting. After enabling it,
+rerun the **Deploy CampusBridge to GitHub Pages** workflow from the Actions tab.
+
 ## Prototype features
 
 - Student feed with topic filters, search, likes, comments, and post creation
